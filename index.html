@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>PHẦN MỀM CẤP SỐ VĂN BẢN THƯỜNG</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a href="./index.html" class="home-btn">🏠 Trang chủ</a>
+<header>
+    <h1>PHẦN MỀM CẤP SỐ VĂN BẢN THƯỜNG</h1>
+</header>
+
+<div class="container">
+
+    <!-- BÊN TRÁI: CẤP SỐ -->
+    <div class="left">
+        <h3>Cấp số văn bản</h3>
+
+        <label>Loại văn bản</label>
+        <select id="loai"></select>
+
+        <label>Ngày văn bản</label>
+        <input type="date" id="ngay">
+
+        <label>Trích yếu nội dung</label>
+        <input id="trichyeu">
+
+        <label>Người ký</label>
+        <select id="nguoiky"></select>
+       
+        <label>Nơi nhận</label>
+        <input id="noinhan" placeholder="Ví dụ: PV01, PC01, Lưu VT...">
+
+        <label>Đơn vị chủ trì soạn thảo</label>
+        <select id="donvi"></select>
+
+        <button onclick="capSo()">Cấp số</button>
+        <button class="excel" onclick="xuatExcel()">Xuất file Excel</button>
+        <button class="xoa" onclick="xoaDuLieu()">Xoá toàn bộ dữ liệu</button>
+        <button style="background-color: chocolate;" onclick="window.open('danhsach.html', '_blank')">
+         Xem toàn bộ danh sách văn bản
+        </button>
+        <p id="ketqua"></p>
+    </div>
+
+    <!-- BÊN PHẢI: DANH SÁCH -->
+    <div class="right">
+        <h3>Danh sách văn bản đã cấp số</h3>
+        <div id="dsVanBan"></div>
+    </div>
+
+</div>
+<!-- POPUP HIỂN THỊ SỐ ĐÃ CẤP -->
+<div id="popupOverlay" style="display:none;">
+    <div id="popupBox">
+        <h3>SỐ VĂN BẢN ĐÃ CẤP</h3>
+        <div id="popupSo"></div>
+        <div id="popupNgay"></div>
+        <button onclick="dongPopup()">Đóng</button>
+    </div>
+</div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyBZgoseU2gcd2j-xu6la50MuCbVDF91kr4",
+  authDomain: "capsothuong.firebaseapp.com",
+  databaseURL: "https://capsothuong-default-rtdb.asia-southeast1.firebasedatabase.app/",
+  projectId: "capsothuong",
+};
+
+firebase.initializeApp(firebaseConfig);
+const db = firebase.database();
+</script>
+<script src="xlsx.full.min.js"></script>
+<script src="script.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</body>
+</html>

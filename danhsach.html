@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Danh sách văn bản đã cấp số</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            border: 1px solid #333;
+            padding: 6px;
+            font-size: 15px;
+        }
+
+        th {
+            background: #f0f0f0;
+            text-align: center;
+        }
+
+        td {
+            vertical-align: top;
+        }
+
+        .center {
+            text-align: center;
+        }
+    </style>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyBZgoseU2gcd2j-xu6la50MuCbVDF91kr4",
+  authDomain: "capsothuong.firebaseapp.com",
+  databaseURL: "https://capsothuong-default-rtdb.asia-southeast1.firebasedatabase.app/",
+  projectId: "capsothuong",
+};
+
+firebase.initializeApp(firebaseConfig);
+const db = firebase.database();
+</script>
+<h2>DANH SÁCH VĂN BẢN ĐÃ CẤP SỐ</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>STT</th>
+            <th>Số văn bản</th>
+            <th>Loại văn bản</th>
+            <th>Ngày</th>
+            <th>Trích yếu</th>
+            <th>Người ký</th>
+            <th>Đơn vị soạn thảo</th>
+            <th>Nơi nhận</th>
+        </tr>
+    </thead>
+    <tbody id="bangVanBan">
+        <!-- Dữ liệu sẽ đổ vào đây -->
+    </tbody>
+</table>
+
+<script>
+db.ref("vanbanthuong").on("value", snapshot => {
+    const raw = snapshot.val();
+    const data = raw ? Object.values(raw) : [];
+
+    const tbody = document.getElementById("bangVanBan");
+    tbody.innerHTML = "";
+
+    if (data.length === 0) {
+        tbody.innerHTML = `
+            <tr><td colspan="8">Chưa có dữ liệu</td></tr>
+        `;
+        return;
+    }
+
+    let stt = 1;
+
+    data.forEach(vb => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+            <td>${stt++}</td>
+            <td>${vb.SoHieu}</td>
+            <td>${vb.Loai}</td>
+            <td>${vb.Ngay}</td>
+            <td>${vb.TrichYeu}</td>
+            <td>${vb.NguoiKy}</td>
+            <td>${vb.DonViSoanThao}</td>
+            <td>${vb.NoiNhan || ""}</td>
+        `;
+        tbody.appendChild(tr);
+    });
+});
+</script>
+</body>
+</html>
